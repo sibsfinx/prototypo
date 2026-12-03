@@ -2,7 +2,7 @@ import {readFileSync} from 'fs';
 import {fileURLToPath} from 'url';
 import * as babel from '@babel/core';
 
-function needsJsExtension(specifier) {
+function needsExtension(specifier) {
 	if (
 		specifier.endsWith('.js')
 		|| specifier.endsWith('.json')
@@ -20,12 +20,17 @@ function needsJsExtension(specifier) {
 }
 
 export async function resolve(specifier, context, nextResolve) {
-	if (needsJsExtension(specifier)) {
+	if (needsExtension(specifier)) {
 		try {
 			return await nextResolve(`${specifier}.js`, context);
 		}
 		catch {
-			return nextResolve(specifier, context);
+			try {
+				return await nextResolve(`${specifier}.ts`, context);
+			}
+			catch {
+				return nextResolve(specifier, context);
+			}
 		}
 	}
 
