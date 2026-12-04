@@ -14,6 +14,10 @@ Defaults: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `w
 
 Single-context. See `docs/agents/domain.md` and `CONTEXT.md`.
 
+### CI
+
+Run `bash scripts/cloud-ci.sh` in this environment and report that result. Setup is `bash scripts/cloud-setup.sh`. See `docs/agents/ci.md`.
+
 ### Workflow
 
 - **OpenSpec**: `/opsx-propose`, `/opsx-apply`, `/opsx-archive`. CLI: `openspec` or `npx --yes @fission-ai/openspec@latest`.
