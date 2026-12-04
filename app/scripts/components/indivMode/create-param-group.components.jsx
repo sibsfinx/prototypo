@@ -9,7 +9,7 @@ import InputWithLabel from '../shared/input-with-label.components.jsx';
 import Button from '../shared/button.components.jsx';
 import CloseButton from '../close-button.components.jsx';
 import GlyphGrid from '../glyph-grid.components.jsx';
-import {indivGroupsCreationTutorialLabel} from '../../helpers/joyride.helpers.js';
+import {indivGroupsCreationTutorialLabel} from '../../helpers/joyride.helpers';
 
 export default class CreateParamGroup extends React.Component {
 	constructor(props) {

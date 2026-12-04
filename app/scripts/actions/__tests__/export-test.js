@@ -20,11 +20,11 @@ const LocalClient = require('scripts/stores/local-client.stores.jsx').default;
 const actions = require('scripts/actions/export.actions.jsx').default;
 const setupFluxActionTest = require('prototypo-flux-testing');
 
-jest.mock('scripts/services/hoodie.services.js', () => ({}));
+jest.mock('scripts/services/hoodie.services', () => ({}));
 
 describe('export', () => {
 	setupFluxActionTest(actions, LocalServer, LocalClient, stores);
-	const appValues = require('scripts/helpers/loadValues.helpers.js')
+	const appValues = require('scripts/helpers/loadValues.helpers')
 		.valuesToLoad;
 	const localClient = LocalClient.instance();
 	const localServer = LocalServer.instance;

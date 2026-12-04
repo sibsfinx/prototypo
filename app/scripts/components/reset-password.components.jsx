@@ -5,7 +5,7 @@ import AccountValidationButton from './shared/account-validation-button.componen
 import InputWithLabel from './shared/input-with-label.components.jsx';
 import WarningMessage from './warning-message.components.jsx';
 
-import HoodieApi from '../services/hoodie.services.js';
+import HoodieApi from '../services/hoodie.services';
 
 class ResetPassword extends React.PureComponent {
 	constructor(props) {

@@ -7,7 +7,7 @@ import FormError from '../shared/form-error.components.jsx';
 import Price from '../shared/price.components';
 import withCountry from '../shared/with-country.components';
 
-import getCurrency from '../../helpers/currency.helpers.js';
+import getCurrency from '../../helpers/currency.helpers';
 import HoodieApi from '../../services/hoodie.services';
 
 import LocalClient from '../../stores/local-client.stores.jsx';

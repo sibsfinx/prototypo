@@ -1,7 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 import PureRenderMixin from 'react-addons-pure-render-mixin';
-import DOM from '../../helpers/dom.helpers.js';
+import DOM from '../../helpers/dom.helpers';
 
 import HandlegripBar from './handlegrip-bar.components.jsx';
 

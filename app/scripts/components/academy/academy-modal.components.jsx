@@ -4,7 +4,7 @@ import Lifespan from 'lifespan';
 import InlineSVG from 'svg-inline-react';
 import {Link} from 'react-router';
 
-import {academyTutorialLabel} from '../../helpers/joyride.helpers.js';
+import {academyTutorialLabel} from '../../helpers/joyride.helpers';
 import Button from '../shared/button.components.jsx';
 import LocalClient from '../../stores/local-client.stores.jsx';
 import medalSvg from '../../../images/academy/medal.svg?raw';

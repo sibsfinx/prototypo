@@ -4,7 +4,7 @@ import LocalClient from '../stores/local-client.stores.jsx';
 import classNames from 'classnames';
 
 import LocalClient from '../stores/local-client.stores.jsx';
-import Log from '../services/log.services.js';
+import Log from '../services/log.services';
 
 export default class GlyphButton extends React.PureComponent {
 	constructor(props) {

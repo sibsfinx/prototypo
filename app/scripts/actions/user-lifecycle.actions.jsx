@@ -5,10 +5,10 @@ import debounce from 'lodash/debounce';
 import {userStore, prototypoStore} from '../stores/creation.stores.jsx';
 import LocalServer from '../stores/local-server.stores.jsx';
 import LocalClient from '../stores/local-client.stores.jsx';
-import HoodieApi from '../services/hoodie.services.js';
-import {loadStuff} from '../helpers/appSetup.helpers.js';
+import HoodieApi from '../services/hoodie.services';
+import {loadStuff} from '../helpers/appSetup.helpers';
 import isProduction from '../helpers/is-production.helpers';
-import getCurrency from '../helpers/currency.helpers.js';
+import getCurrency from '../helpers/currency.helpers';
 
 let localServer;
 let localClient;

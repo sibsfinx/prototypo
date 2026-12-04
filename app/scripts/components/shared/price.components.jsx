@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import getCurrency from '../../helpers/currency.helpers.js';
+import getCurrency from '../../helpers/currency.helpers';
 
 const Price = ({amount, ...props}) => {
 	const currency = props.currency || getCurrency(props.country);

@@ -1,7 +1,7 @@
 import _xor from 'lodash/xor';
 import {prototypoStore} from '../stores/creation.stores.jsx';
 import LocalServer from '../stores/local-server.stores.jsx';
-import {saveAppValues} from '../helpers/loadValues.helpers.js';
+import {saveAppValues} from '../helpers/loadValues.helpers';
 
 let localServer;
 

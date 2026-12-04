@@ -2,7 +2,7 @@ import deepEqual from 'lodash/isEqual';
 import _uniq from 'lodash/uniq';
 import React from 'react';
 import PropTypes from 'prop-types';
-import HoodieApi from '../services/hoodie.services.js';
+import HoodieApi from '../services/hoodie.services';
 
 import FontMediator from '../prototypo.js/mediator/FontMediator';
 

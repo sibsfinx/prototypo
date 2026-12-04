@@ -4,7 +4,7 @@ import {
 	userStore,
 } from '../stores/creation.stores.jsx';
 import LocalServer from '../stores/local-server.stores.jsx';
-import {valuesToLoad} from '../helpers/loadValues.helpers.js';
+import {valuesToLoad} from '../helpers/loadValues.helpers';
 
 let localServer;
 

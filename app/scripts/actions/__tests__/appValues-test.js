@@ -22,7 +22,7 @@ const setupFluxActionTest = require('prototypo-flux-testing');
 
 describe('appValues', () => {
 	setupFluxActionTest(actions, LocalServer, LocalClient, stores);
-	const appValues = require('scripts/helpers/loadValues.helpers.js')
+	const appValues = require('scripts/helpers/loadValues.helpers')
 		.valuesToLoad;
 	const localClient = LocalClient.instance();
 	const localServer = LocalServer.instance;

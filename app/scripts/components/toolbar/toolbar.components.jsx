@@ -5,7 +5,7 @@ import Lifespan from 'lifespan';
 import Classnames from 'classnames';
 
 import LocalClient from '../../stores/local-client.stores.jsx';
-import Log from '../../services/log.services.js';
+import Log from '../../services/log.services';
 
 import ArianneThread from './arianne-thread.components.jsx';
 import IndividualizeButton from './individualize-button.components.jsx';

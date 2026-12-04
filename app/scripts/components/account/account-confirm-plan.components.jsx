@@ -3,9 +3,9 @@ import Lifespan from 'lifespan';
 import moment from 'moment';
 
 import LocalClient from '../../stores/local-client.stores.jsx';
-import getCurrency from '../../helpers/currency.helpers.js';
+import getCurrency from '../../helpers/currency.helpers';
 
-import HoodieApi from '../../services/hoodie.services.js';
+import HoodieApi from '../../services/hoodie.services';
 import Button from '../shared/new-button.components';
 import WaitForLoad from '../wait-for-load.components';
 

@@ -13,7 +13,7 @@ import {
 	contentToArray,
 	arrayToRawContent,
 	rawToEscapedContent,
-} from '../helpers/input-transform.helpers.js';
+} from '../helpers/input-transform.helpers';
 
 import {ContextualMenuItem} from './viewPanels/contextual-menu.components.jsx';
 import ViewPanelsMenu from './viewPanels/view-panels-menu.components.jsx';

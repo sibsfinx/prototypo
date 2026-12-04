@@ -3,7 +3,7 @@ import React from 'react';
 import Lifespan from 'lifespan';
 import classNames from 'classnames';
 
-import Log from '../services/log.services.js';
+import Log from '../services/log.services';
 
 import LocalClient from '../stores/local-client.stores.jsx';
 

@@ -6,7 +6,7 @@ import {graphql, gql} from 'react-apollo';
 
 import LocalClient from '../../stores/local-client.stores.jsx';
 
-import getCurrency from '../../helpers/currency.helpers.js';
+import getCurrency from '../../helpers/currency.helpers';
 import HoodieApi from '../../services/hoodie.services';
 
 import DisplayWithLabel from '../shared/display-with-label.components.jsx';

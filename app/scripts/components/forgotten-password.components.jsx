@@ -1,10 +1,10 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import HoodieApi from '../services/hoodie.services.js';
+import HoodieApi from '../services/hoodie.services';
 import WarningMessage from './warning-message.components.jsx';
 import WaitForLoad from './wait-for-load.components.jsx';
-import Log from '../services/log.services.js';
+import Log from '../services/log.services';
 import AccountValidationButton from './shared/account-validation-button.components.jsx';
 import InputWithLabel from './shared/input-with-label.components.jsx';
 

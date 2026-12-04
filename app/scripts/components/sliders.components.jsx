@@ -5,7 +5,7 @@ import Lifespan from 'lifespan';
 
 import LocalClient from '../stores/local-client.stores.jsx';
 import {undoableStore} from '../stores/creation.stores.jsx';
-import {indivGroupsEditionTutorialLabel} from '../helpers/joyride.helpers.js';
+import {indivGroupsEditionTutorialLabel} from '../helpers/joyride.helpers';
 import SliderHelpText from '../../images/sliders/helpText.json';
 
 import SliderController from './slider-controller.components';

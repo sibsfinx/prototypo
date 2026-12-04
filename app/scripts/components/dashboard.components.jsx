@@ -25,7 +25,7 @@ import {
 	buildTutorialSteps,
 	handleNextStep,
 	handleClosed,
-} from '../helpers/joyride.helpers.js';
+} from '../helpers/joyride.helpers';
 
 class Dashboard extends React.PureComponent {
 	constructor(props) {

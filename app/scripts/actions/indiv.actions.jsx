@@ -1,10 +1,10 @@
 import _sortBy from 'lodash/sortBy';
 import _cloneDeep from 'lodash/cloneDeep';
 import {prototypoStore, undoableStore} from '../stores/creation.stores.jsx';
-import Log from '../services/log.services.js';
+import Log from '../services/log.services';
 import LocalServer from '../stores/local-server.stores.jsx';
 import LocalClient from '../stores/local-client.stores.jsx';
-import {FontValues} from '../services/values.services.js';
+import {FontValues} from '../services/values.services';
 
 let localServer;
 let localClient;

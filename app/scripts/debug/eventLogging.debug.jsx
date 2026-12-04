@@ -1,8 +1,8 @@
 import {prototypoStore} from '../stores/creation.stores.jsx';
-import HoodieApi from '../services/hoodie.services.js';
+import HoodieApi from '../services/hoodie.services';
 import LocalServer from '../stores/local-server.stores.jsx';
 import LocalClient from '../stores/local-client.stores.jsx';
-import {loadStuff} from '../helpers/appSetup.helpers.js';
+import {loadStuff} from '../helpers/appSetup.helpers';
 
 let localServer;
 let localClient;
