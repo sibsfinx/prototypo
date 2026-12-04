@@ -1,6 +1,6 @@
 import _throttle from 'lodash/throttle';
-import {prototypoStore} from '../stores/creation.stores.jsx';
-import LocalClient from '../stores/local-client.stores.jsx';
+import {prototypoStore} from '../stores/creation.stores';
+import LocalClient from '../stores/local-client.stores';
 import {FontValues, AppValues} from '../services/values.services';
 
 interface LocalDispatch {

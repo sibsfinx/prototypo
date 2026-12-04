@@ -3,7 +3,7 @@ const webpack = require('webpack');
 
 module.exports = {
 	entry: {
-		library: ['./app/scripts/prototypo.js/precursor/index.js'],
+		library: ['./app/scripts/prototypo.js/precursor/index.ts'],
 	},
 	output: {
 		path: path.join(__dirname, 'app/scripts/prototypo.js/precursor/dist'),

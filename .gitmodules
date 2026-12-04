@@ -1,0 +1,3 @@
+[submodule "product-dev-harness"]
+	path = product-dev-harness
+	url = https://github.com/sibsfinx/product-dev-harness-private.git

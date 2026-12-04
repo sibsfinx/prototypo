@@ -18,5 +18,6 @@
 		"app/scripts/**/*.ts",
 		"app/scripts/**/*.tsx",
 		"scripts/**/*.ts"
-	]
+	],
+	"exclude": ["app/scripts/**/__tests__/**"]
 }

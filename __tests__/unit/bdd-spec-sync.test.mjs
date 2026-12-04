@@ -43,7 +43,7 @@ test('Gherkin features execute every user-visible create-and-tune scenario', () 
 	assert.equal(typeof pkg.scripts['test:bdd'], 'string');
 	assert.match(pkg.scripts['test:bdd'], /bddgen|playwright/);
 
-	const main = readFileSync(join(root, 'app/scripts/main.js'), 'utf8');
+	const main = readFileSync(join(root, 'app/scripts/main.tsx'), 'utf8');
 	assert.doesNotMatch(
 		main,
 		/await FontMediator\.init/,

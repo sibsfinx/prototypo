@@ -1,6 +1,6 @@
 import {gql} from 'react-apollo';
 import {AppValues} from '../services/values.services';
-import LocalClient from '../stores/local-client.stores.jsx';
+import LocalClient from '../stores/local-client.stores';
 import apolloClient from '../services/graphcool.services';
 
 interface LocalDispatch {
