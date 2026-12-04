@@ -13,7 +13,10 @@ const babelOptions = {
 		['@babel/preset-env', {modules: false}],
 		'@babel/preset-react',
 	],
-	plugins: ['@babel/plugin-proposal-class-properties'],
+	plugins: [
+		'@babel/plugin-transform-typescript',
+		'@babel/plugin-proposal-class-properties',
+	],
 };
 
 function stripFlow(code, filename) {
@@ -137,7 +140,10 @@ export default defineConfig({
 						['@babel/preset-flow', {all: true}],
 						['@babel/preset-env', {modules: false}],
 					],
-					plugins: ['@babel/plugin-proposal-class-properties'],
+					plugins: [
+						'@babel/plugin-transform-typescript',
+						'@babel/plugin-proposal-class-properties',
+					],
 				},
 			}),
 		],

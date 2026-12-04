@@ -1,8 +1,8 @@
 import {mkdirSync, writeFileSync} from 'fs';
 import {tmpdir} from 'os';
 import {dirname, resolve as resolvePath} from 'path';
-import FontPrecursor from '../app/scripts/prototypo.js/precursor/FontPrecursor.js';
-import {fontToSfntTable} from '../app/scripts/opentype/font.js';
+import FontPrecursor from '../app/scripts/prototypo.js/precursor/FontPrecursor';
+import {fontToSfntTable} from '../app/scripts/opentype/font';
 import {REPO_ROOT, loadFontJson, resolveTemplate} from './lib.mjs';
 
 const precursorCache = new Map();

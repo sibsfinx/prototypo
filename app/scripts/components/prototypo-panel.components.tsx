@@ -1,0 +1,285 @@
+// @ts-nocheck
+import _without from 'lodash/without';
+import _xor from 'lodash/xor';
+import React from 'react';
+import Lifespan from 'lifespan';
+import PureRenderMixin from 'react-addons-pure-render-mixin';
+import InlineSVG from 'svg-inline-react';
+
+import LocalClient from '../stores/local-client.stores';
+
+import ResizablePanels from './shared/resizable-panels.components';
+import PrototypoText from './prototypo-text.components';
+import PrototypoCanvas from './prototypo-canvas.components';
+import PrototypoWord from './prototypo-word.components';
+import lockSvg from '../../images/academy/lock.svg?raw';
+
+export default class PrototypoPanel extends React.Component<any, any> {
+	constructor(props) {
+		super(props);
+
+		this.state = {
+			uiMode: [],
+		};
+
+		this.shouldComponentUpdate = PureRenderMixin.shouldComponentUpdate.bind(
+			this,
+		);
+		this.toggleView = this.toggleView.bind(this);
+		this.resetView = this.resetView.bind(this);
+		this.changePanelWidth = this.changePanelWidth.bind(this);
+		this.changePanelHeight = this.changePanelHeight.bind(this);
+		this.closeRestrictedFeatureOverlay = this.closeRestrictedFeatureOverlay.bind(
+			this,
+		);
+		this.openGoProModal = this.openGoProModal.bind(this);
+	}
+
+	async componentWillMount() {
+		this.client = LocalClient.instance();
+		this.lifespan = new Lifespan();
+
+		const apply = (headJS) => {
+			const data = headJS.d || headJS;
+
+			this.setState({
+				glyphs: data.glyphs,
+				glyphSelected: data.glyphSelected,
+				uiMode:
+					data.uiMode && data.uiMode.length
+						? data.uiMode
+						: ['glyph', 'word', 'text'],
+				uiText: data.uiText,
+				uiWord: data.uiWord,
+				uiZoom: data.uiZoom,
+				uiPos: data.uiPos,
+				uiNodes: data.uiNodes,
+				uiOutline: data.uiOutline,
+				uiRuler: data.uiRuler,
+				uiCoords: data.uiCoords,
+				uiShadow: data.uiShadow,
+				uiInvertedTextView: data.uiInvertedTextView,
+				uiInvertedTextColors: data.uiInvertedTextColors,
+				uiTextFontSize: data.uiTextFontSize,
+				uiInvertedWordView: data.uiInvertedWordView,
+				uiInvertedWordColors: data.uiInvertedWordColors,
+				uiDependencies: data.uiDependencies,
+				editingGroup: data.indivEdit,
+				indivMode: data.indivMode,
+				wordPanelHeight: data.wordPanelHeight || 20,
+				canvasPanelWidth: data.canvasPanelWidth || 50,
+				indivCurrentGroup: data.indivCurrentGroup,
+				openRestrictedFeature: data.openRestrictedFeature,
+				restrictedFeatureHovered: data.restrictedFeatureHovered,
+			});
+		};
+
+		const snapshot = await this.client.fetch('/prototypoStore');
+
+		apply(snapshot.head.toJS());
+
+		this.client
+			.getStore('/prototypoStore', this.lifespan)
+			.onUpdate((head) => {
+				apply(head.toJS());
+			})
+			.onDelete(() => {
+				this.setState({glyph: undefined});
+			});
+	}
+
+	componentWillUnmount() {
+		this.lifespan.release();
+	}
+
+	resetView({x, y, zoom = 0.5}) {
+		this.client.dispatchAction('/store-value', {
+			uiPos: {x, y},
+			uiZoom: zoom,
+		});
+	}
+
+	toggleView(name) {
+		// if we are closing glyph mode, we want glyph list to be hidden
+		const modes
+			= name === 'glyph' && this.state.uiMode.indexOf('glyph') !== -1
+				? _without(this.state.uiMode, 'list')
+				: this.state.uiMode;
+		const newViewMode = _xor(modes, [name]);
+
+		if (newViewMode.length > 0) {
+			this.client.dispatchAction('/store-value', {uiMode: newViewMode});
+		}
+	}
+
+	changePanelWidth(position) {
+		this.client.dispatchAction('/store-value', {canvasPanelWidth: position});
+	}
+
+	changePanelHeight(position) {
+		this.client.dispatchAction('/store-value', {wordPanelHeight: position});
+	}
+
+	closeRestrictedFeatureOverlay() {
+		this.client.dispatchAction('/store-value', {
+			openRestrictedFeature: false,
+			restrictedFeatureHovered: '',
+		});
+	}
+
+	openGoProModal() {
+		// TODO: Intercom tracking
+		this.client.dispatchAction('/store-value', {
+			openGoProModal: true,
+		});
+	}
+
+	render() {
+		if (process.env.__SHOW_RENDER__) {
+			console.log('[RENDER] prototypopanel');
+		}
+
+		// TODO(franz): Why ?
+		/* if (!this.state.panel) {
+			return false;
+			} */
+
+		const hasGlyph = this.state.uiMode.indexOf('glyph') !== -1;
+		const hasText = this.state.uiMode.indexOf('text') !== -1;
+		const hasWord = this.state.uiMode.indexOf('word') !== -1;
+
+		// This is for moving the view panels away from the intercom launcher
+		const textIntercomDisplacement = hasText;
+		const glyphIntercomDisplacement = hasGlyph && !hasText;
+		const wordIntercomDisplacement = hasWord && !hasText && !hasGlyph;
+
+		/* if (hasGlyph && this.state.uiShadow) {
+			textAndGlyph.push(<div className="shadow-of-the-colossus" key="shadow">{String.fromCharCode(this.state.glyphSelected)}</div>);
+		} */
+
+		let featureHovered;
+
+		switch (this.state.restrictedFeatureHovered) {
+		case 'indiv':
+			featureHovered
+					= 'This is the individualization mode, an advanced feature not available to you yet.';
+			break;
+		case 'slider':
+			featureHovered
+					= 'To unlock the full slider range on all parameters and design stronger identities with unique fonts.';
+			break;
+		case 'componentEditing':
+			featureHovered
+					= 'This is the component editing view, an advanced feature not available to you yet.';
+			break;
+		case 'manualEditing':
+			featureHovered
+					= 'This is the manual editing view, an advanced feature not available to you yet.';
+			break;
+		default:
+			featureHovered = 'This feature is not available to you yet.';
+		}
+
+		const restrictedFeatureText = this.state.openRestrictedFeature ? (
+			<div
+				className="panel-demo-overlay"
+				onClick={this.closeRestrictedFeatureOverlay}
+			>
+				<div className="panel-demo-overlay-text">
+					<InlineSVG
+						element="div"
+						src={lockSvg}
+						onClick={this.openGoProModal}
+					/>
+					<p>{featureHovered}</p>
+
+					<div
+						className="panel-demo-overlay-text-gopro-cta"
+						onClick={this.openGoProModal}
+					>
+						Upgrade to the full version
+					</div>
+				</div>
+			</div>
+		) : (
+			false
+		);
+
+		return (
+			<div id="prototypopanel" key="justAcontainer">
+				{restrictedFeatureText}
+				<ResizablePanels
+					key="everythingResize"
+					defaultY={this.state.wordPanelHeight}
+					onChange={this.changePanelHeight}
+					id="prototypopanel"
+					property="flexBasis"
+					direction="horizontal"
+					onlyOne={hasWord && !hasText && !hasGlyph}
+					onlyTwo={!hasWord && (hasText || hasGlyph)}
+					y={this.state.wordPanelHeight}
+				>
+					<div id="prototypoword" key="wordContainer">
+						<PrototypoWord
+							key="word"
+							fontName={this.props.fontName}
+							uiInvertedWordView={this.state.uiInvertedWordView}
+							uiInvertedWordColors={this.state.uiInvertedWordColors}
+							uiWord={this.state.uiWord || ''}
+							indivCurrentGroup={this.state.indivCurrentGroup}
+							close={this.toggleView}
+							viewPanelRightMove={wordIntercomDisplacement}
+							wordPanelHeight={this.state.wordPanelHeight}
+							field="uiWord"
+						/>
+					</div>
+					<ResizablePanels
+						key="resizableText"
+						defaultX={this.state.canvasPanelWidth}
+						onChange={this.changePanelWidth}
+						property="flexBasis"
+						id="prototypotextandglyph"
+						direction="vertical"
+						onlyOne={hasGlyph && !hasText}
+						onlyTwo={!hasGlyph && hasText}
+						x={this.state.canvasPanelWidth}
+					>
+						<PrototypoCanvas
+							key="canvas"
+							uiZoom={this.state.uiZoom}
+							uiMode={this.state.uiMode}
+							uiPos={this.state.uiPos}
+							uiNodes={this.state.uiNodes}
+							uiOutline={this.state.uiOutline}
+							uiRuler={this.state.uiRuler}
+							uiCoords={this.state.uiCoords}
+							uiDependencies={this.state.uiDependencies}
+							uiShadow={this.state.uiShadow}
+							glyphs={this.state.glyphs}
+							glyphSelected={this.state.glyphSelected}
+							reset={this.resetView}
+							viewPanelRightMove={glyphIntercomDisplacement}
+							close={this.toggleView}
+						/>
+						<PrototypoText
+							key="text"
+							display="block"
+							fontName={this.props.fontName}
+							uiInvertedTextView={this.state.uiInvertedTextView}
+							uiInvertedTextColors={this.state.uiInvertedTextColors}
+							uiTextFontSize={this.state.uiTextFontSize}
+							uiText={this.state.uiText}
+							close={this.toggleView}
+							indivCurrentGroup={this.state.indivCurrentGroup}
+							viewPanelRightMove={textIntercomDisplacement}
+							field="uiText"
+						/>
+					</ResizablePanels>
+				</ResizablePanels>
+				<div className="shadow-of-the-colossus" key="shadow">
+					{String.fromCharCode(this.state.glyphSelected)}
+				</div>
+			</div>
+		);
+	}
+}

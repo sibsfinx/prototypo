@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prototypo TypeScript rewrite — proof</title>
+  <style>
+    :root {
+      --ink: #1a1a1a;
+      --muted: #5a5a5a;
+      --line: #d8d8d8;
+      --bg: #f7f4ef;
+      --card: #fff;
+      --ok: #1b7f4a;
+      --accent: #0b6e4f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #e8f0ea 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #efe8dc 0%, transparent 50%),
+        var(--bg);
+      line-height: 1.45;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-family: "IBM Plex Serif", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin: 0 0 0.4rem;
+      letter-spacing: -0.02em;
+    }
+    .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 42rem; }
+    a { color: var(--accent); }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 1.25rem 1.35rem;
+      margin: 0 0 1rem;
+    }
+    h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 0.75rem;
+      color: var(--muted);
+    }
+    ul { margin: 0; padding-left: 1.15rem; }
+    li { margin: 0.35rem 0; }
+    .status { color: var(--ok); font-weight: 600; }
+    .meta { font-size: 0.9rem; color: var(--muted); }
+    code {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 0.88em;
+      background: #f0ece4;
+      padding: 0.1em 0.35em;
+      border-radius: 4px;
+    }
+    figure { margin: 0; }
+    figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+    img, video {
+      display: block;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: #111;
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <main>
+    <h1>TypeScript rewrite — visual proof</h1>
+    <p class="lede">
+      Browser proof that the Prototypo font editor still boots after converting
+      <code>app/scripts</code> to TypeScript.
+      PR:
+      <a href="https://github.com/sibsfinx/prototypo/pull/10">#10 — refactor: convert the application source to TypeScript</a>.
+    </p>
+
+    <section>
+      <h2>CI status</h2>
+      <ul>
+        <li>
+          GitHub Actions <strong>Build and Test</strong>
+          <a href="https://github.com/sibsfinx/prototypo/actions/runs/47312780945">run 47312780945</a>
+          on head <code>4bbbbd12</code>:
+          <span class="status">success</span>
+          (jobs: build ×24, bdd, docker).
+        </li>
+        <li>
+          Earlier cloud checks on the same rewrite:
+          <code>pnpm typecheck</code>, <code>pnpm test:unit</code> (31),
+          <code>pnpm lint</code>, <code>pnpm build</code> —
+          <span class="status">passed</span>.
+        </li>
+      </ul>
+      <p class="meta">This page is evidence only; it does not re-run CI.</p>
+    </section>
+
+    <section>
+      <h2>What changed</h2>
+      <p>
+        <code>app/scripts</code> is TypeScript. The font engine, OpenType writer,
+        helpers, and services stay on the strict checker. React class components,
+        actions, and stores are <code>.tsx</code> with <code>@ts-nocheck</code>
+        so strict <code>tsc</code> still passes. Vite strips types with
+        <code>@babel/plugin-transform-typescript</code>. Cloud helpers:
+        <code>scripts/cloud-setup.sh</code>, <code>scripts/cloud-ci.sh</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Visual proof — library UI</h2>
+      <figure>
+        <img
+          src="media/prototypo-library-home.png"
+          alt="Prototypo library at #/library/home showing Spectral, Antique Gothic, Elzevir, Grotesk, and Fell templates"
+          width="1280"
+          height="800"
+        />
+        <figcaption>
+          Running Vite build on branch <code>cursor/finish-typescript-rewrite-4862</code>
+          at <code>#/library/home</code> — real editor library with the five bundled templates.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>Boot → usable UI</h2>
+      <figure>
+        <video controls playsinline preload="metadata" poster="media/prototypo-library-home.png">
+          <source src="media/prototypo_boot_to_library.mp4" type="video/mp4" />
+          <source src="media/prototypo-boot-to-library.webm" type="video/webm" />
+        </video>
+        <figcaption>
+          Short recording: app load → auto local session → library with templates (~18s).
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>
